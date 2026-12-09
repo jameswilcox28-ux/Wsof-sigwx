@@ -1,0 +1,11 @@
+{
+  "name": "wsof-sigwx",
+  "version": "1.0.0",
+  "description": "Weather-only relay: clips free WAFS SIGWX (AWC autosigwx) and OEJD SIGMETs to OEKF and its alternate legs and publishes one small sigwx.json for the Ultimate WSOF tool.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node sigwx-relay.mjs --out sigwx.json --cache .cache --text sigwx.txt --heartbeat-min 170"
+  }
+}

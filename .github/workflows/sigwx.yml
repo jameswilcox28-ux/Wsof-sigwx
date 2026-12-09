@@ -1,0 +1,46 @@
+name: sigwx
+
+# Builds sigwx.json (WAFS SIGWX + OEJD SIGMETs clipped to OEKF and its alternate legs) and commits it only when it changes.
+# AWC publishes a new SIGWX run at about 05:30, 11:30, 17:30 and 23:30 UTC (08:30, 14:30, 20:30, 02:30 Riyadh).
+# The phone page polls about 15 minutes after each of those, so the first job after each run is at :45.
+# SIGMETs change at any time, so the job also runs hourly at :20. GitHub may delay scheduled jobs by several minutes.
+on:
+  schedule:
+    - cron: '45 5,11,17,23 * * *'
+    - cron: '20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sigwx
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build sigwx.json
+        run: npm run build
+      - name: Job summary
+        if: always()
+        run: |
+          if [ -f sigwx.txt ]; then { echo '```'; cat sigwx.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Commit only when changed
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sigwx.json
+          if git diff --cached --quiet; then
+            echo "sigwx.json unchanged; nothing to commit"
+          else
+            git commit -m "sigwx $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
