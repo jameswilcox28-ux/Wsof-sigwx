@@ -8,7 +8,7 @@ Weather-only data feed for the Ultimate WSOF flying-phase tool (OEKF / KFAA). No
 * Jeddah FIR (OEJD) SIGMETs, https://aviationweather.gov/api/data/isigmet?format=json
 
 It is clipped to a 100 NM circle round OEKF and a +/-50 NM corridor along each OEKF-to-alternate leg
-(OEGS, OESD, OERK, OEDM, OEPS, OEHL, OEAH, OEDR, OEPA) for the 0600-1800 local flying day (every 3-hour WAFS step, 03Z-15Z).
+(OEGS, OESD, OERK, OEDM, OEPS, OEHL, OEAH, OEDR, OEPA, OESN) for the 0600-1800 local flying day (every 3-hour WAFS step, 03Z-15Z).
 After 1800L it switches to the next day.
 
 The phone tool reads `https://raw.githubusercontent.com/jameswilcox28-ux/Wsof-sigwx/main/sigwx.json` (the host sends `Access-Control-Allow-Origin: *`).
