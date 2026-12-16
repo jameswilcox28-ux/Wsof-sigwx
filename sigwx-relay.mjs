@@ -2,7 +2,7 @@
 // sigwx-relay.mjs - Ultimate WSOF SIGWX relay (draft, t115 groundwork).  Node 18+, no dependencies, NO keys, no secrets.
 //
 // Pulls the newest AWC "autosigwx" GeoJSON run (the data behind aviationweather.gov/sigwx, WAFS SIGWX, FL100+ only) and the Jeddah FIR (OEJD)
-// SIGMETs, clips them to a box round OEKF and its 9 alternates, tests every feature against
+// SIGMETs, clips them to a box round OEKF and its 10 alternates, tests every feature against
 //   - a 100 NM circle round OEKF, and
 //   - a +/-50 NM corridor along each OEKF -> alternate leg,
 // and writes ONE small CORS-friendly file (sigwx.json, ~20 KB) that the phone page fetches from a public static host.
@@ -36,7 +36,8 @@ const dms = s => { const m = s.match(/(\d{2})(\d{2})(\d{2})N\s*(\d{3})(\d{2})(\d
 const OEKF = dms('260507N 0451148E');
 const ALT = Object.fromEntries(Object.entries({
   OEGS: '261810N 0434627E', OESD: '275403N 0453141E', OERK: '245746N 0464229E', OEDM: '242659N 0440716E',
-  OEPS: '240413N 0473344E', OEHL: '272623N 0414111E', OEAH: '251710N 0492910E', OEDR: '261551N 0500909E', OEPA: '282011N 0460737E'
+  OEPS: '240413N 0473344E', OEHL: '272623N 0414111E', OEAH: '251710N 0492910E', OEDR: '261551N 0500909E', OEPA: '282011N 0460737E',
+  OESN: '242806N 0463901E'
 }).map(([k, v]) => [k, dms(v)]));
 const ALL = { OEKF, ...ALT };
 // drawing box = every place +/- ~1 deg (covers the 50 NM corridors and the 100 NM circle), rounded to 0.5 deg
